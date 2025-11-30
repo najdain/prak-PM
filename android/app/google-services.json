@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "64989313832",
+    "project_id": "prak-pm-c603e",
+    "storage_bucket": "prak-pm-c603e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:64989313832:android:2c18102146579f450eae1d",
+        "android_client_info": {
+          "package_name": "com.example.prak_pm"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "64989313832-4de919lh4a4uvpnd6kef0c3ms70f52ee.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2yU_MOnjgL2r5XXR0J3FzUQR4Mlwav8Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "64989313832-4de919lh4a4uvpnd6kef0c3ms70f52ee.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
