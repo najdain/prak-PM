@@ -21,12 +21,17 @@ class _ItemListScreenState extends State<ItemListScreen> {
   // ====================================================================
   // LOGIKA CREATE (Menambah Data)
   // ====================================================================
-  void _showDialog() {
+  void _showDialog({Item? item}) {
     // PENTING: Reset/Bersihkan isi form setiap kali dialog dibuka.
     // Jika tidak di-clear, tulisan lama akan tetap muncul saat user membuka dialog lagi.
-    _nameController.clear();
-    _pointController.clear();
+    if (item != null){
+      _nameController.text = item.name;
+      _pointController.text = item.point.toString();
 
+    } else {
+      _nameController.clear();
+      _pointController.clear();
+    }
     showDialog(
         context: context,
         builder: (context) => AlertDialog(
@@ -66,13 +71,41 @@ class _ItemListScreenState extends State<ItemListScreen> {
                 // 3. Validasi sederhana: Nama tidak boleh kosong
                 if (name.isNotEmpty) {
                   // Panggil fungsi CREATE dari Service
-                  _firestoreService.addItem(name, point);
+                  if (item == null) {
+                    _firestoreService.addItem(name, point);
+                  } else {
+                    _firestoreService.updateItem(item.id, name, point);
+                  }
 
                   // Tutup dialog setelah simpan
                   Navigator.pop(context);
                 }
               },
               child: Text("Simpan"),
+            )
+          ],
+        )
+    );
+  }
+
+  void _showDeleteConfirmation(String id, String name) {
+    showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text("Hapus Item?"),
+          content: Text("Apakah anda yakin menghapus item $name? Data tidak dapat dikembalikan."),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text("Batal")
+            ),
+            ElevatedButton(
+              onPressed: () {
+                _firestoreService.deleteItem(id);
+                Navigator.pop(context);
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              child: Text("Hapus", style: TextStyle(color: Colors.white),),
             )
           ],
         )
@@ -156,14 +189,24 @@ class _ItemListScreenState extends State<ItemListScreen> {
                     subtitle: Text(
                         item.id
                     ),
-                    trailing: Text(
-                      '${item.point} Poin',
-                      style: TextStyle(
-                          color: Colors.green[700],
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600
-                      ),
+                    trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${item.point} Poin',
+                            style: TextStyle(
+                                color: Colors.green[700],
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600
+                            ),
+                          ),
+                          IconButton(
+                              onPressed: () => _showDeleteConfirmation(item.id, item.name),
+                              icon:const Icon(Icons.delete, color: Colors.red,)
+                          ),
+                        ]
                     ),
+                    onTap: () => _showDialog(item: item),
                   ),
                 );
               },
